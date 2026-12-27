@@ -1,0 +1,100 @@
+{
+  "amc": "HDFC Mutual Fund",
+  "document_count": 5,
+  "fetched_at": "2026-12-27",
+  "chunking": "complete",
+  "note": "Chunks were built from processed facts and sections. Raw HTML and source URLs were not chunked.",
+  "documents": [
+    {
+      "doc_id": "hdfc-mid-cap",
+      "scheme_name": "HDFC Mid Cap Fund Direct Growth",
+      "source_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
+      "fetched_at": "2026-12-27",
+      "path": "data/processed/hdfc-mid-cap.json",
+      "section_count": 13,
+      "coverage": {
+        "expense_ratio": "present",
+        "exit_load": "present",
+        "minimum_sip": "present",
+        "lock_in": "absent",
+        "riskometer": "present",
+        "benchmark": "present",
+        "statement_process": "absent",
+        "capital_gains_process": "absent"
+      }
+    },
+    {
+      "doc_id": "hdfc-small-cap",
+      "scheme_name": "HDFC Small Cap Fund Direct Growth",
+      "source_url": "https://groww.in/mutual-funds/hdfc-small-cap-fund-direct-growth",
+      "fetched_at": "2026-12-27",
+      "path": "data/processed/hdfc-small-cap.json",
+      "section_count": 13,
+      "coverage": {
+        "expense_ratio": "present",
+        "exit_load": "present",
+        "minimum_sip": "present",
+        "lock_in": "absent",
+        "riskometer": "present",
+        "benchmark": "present",
+        "statement_process": "absent",
+        "capital_gains_process": "absent"
+      }
+    },
+    {
+      "doc_id": "hdfc-large-cap",
+      "scheme_name": "HDFC Large Cap Fund Direct Growth",
+      "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
+      "fetched_at": "2026-12-27",
+      "path": "data/processed/hdfc-large-cap.json",
+      "section_count": 13,
+      "coverage": {
+        "expense_ratio": "present",
+        "exit_load": "present",
+        "minimum_sip": "present",
+        "lock_in": "absent",
+        "riskometer": "present",
+        "benchmark": "present",
+        "statement_process": "absent",
+        "capital_gains_process": "absent"
+      }
+    },
+    {
+      "doc_id": "hdfc-silver-etf-fof",
+      "scheme_name": "HDFC Silver ETF FoF Direct Growth",
+      "source_url": "https://groww.in/mutual-funds/hdfc-silver-etf-fof-direct-growth",
+      "fetched_at": "2026-12-27",
+      "path": "data/processed/hdfc-silver-etf-fof.json",
+      "section_count": 13,
+      "coverage": {
+        "expense_ratio": "present",
+        "exit_load": "present",
+        "minimum_sip": "present",
+        "lock_in": "absent",
+        "riskometer": "present",
+        "benchmark": "present",
+        "statement_process": "absent",
+        "capital_gains_process": "absent"
+      }
+    },
+    {
+      "doc_id": "hdfc-multi-cap",
+      "scheme_name": "HDFC Multi Cap Fund Direct Growth",
+      "source_url": "https://groww.in/mutual-funds/hdfc-multi-cap-fund-direct-growth",
+      "fetched_at": "2026-12-27",
+      "path": "data/processed/hdfc-multi-cap.json",
+      "section_count": 13,
+      "coverage": {
+        "expense_ratio": "present",
+        "exit_load": "present",
+        "minimum_sip": "present",
+        "lock_in": "absent",
+        "riskometer": "present",
+        "benchmark": "present",
+        "statement_process": "absent",
+        "capital_gains_process": "absent"
+      }
+    }
+  ],
+  "chunk_count": 65
+}

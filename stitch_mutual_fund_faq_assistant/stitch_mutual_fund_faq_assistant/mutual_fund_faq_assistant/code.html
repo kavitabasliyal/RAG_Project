@@ -1,0 +1,536 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mutual Fund FAQ Assistant</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#00B386',
+        'on-primary': '#002116',
+        'primary-hover': '#009E76',
+        'primary-link': '#006C4F',
+        'primary-tint': '#E6F7F2',
+        'surface-ground': '#F7F9FC',
+        'surface': '#FFFFFF',
+        'on-surface': '#1B2430',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-muted': '#526071',
+        'on-surface-subtle': '#627188',
+        'outline': '#CBD5E1',
+        'outline-subtle': '#E2E8F0',
+        'status-factual-bg': '#ECFDF5',
+        'status-factual-text': '#065F46',
+        'status-factual-border': '#A7F3D0',
+        'status-refusal-bg': '#FFFBEB',
+        'status-refusal-text': '#92400E',
+        'status-refusal-border': '#FDE68A',
+        'status-performance-bg': '#EFF6FF',
+        'status-performance-text': '#1E40AF',
+        'status-performance-border': '#BFDBFE',
+        'status-unavailable-bg': '#F3F4F6',
+        'status-unavailable-text': '#374151',
+        'status-unavailable-border': '#D1D5DB',
+        'status-pii-bg': '#FEF2F2',
+        'status-pii-text': '#991B1B',
+        'status-pii-border': '#FECACA',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+        '4xl': '48px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface-ground text-on-surface font-body antialiased selection:bg-primary-tint selection:text-on-surface">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- 1. Slim Header -->
+    <header class="bg-surface border-b border-outline-subtle">
+      <div class="max-w-3xl mx-auto px-lg sm:px-2xl py-md flex flex-wrap items-center justify-between gap-md">
+        <div class="flex items-center gap-sm">
+          <div class="w-8 h-8 rounded-sm bg-primary-tint border border-status-factual-border flex items-center justify-center text-primary-link shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">verified_user</span>
+          </div>
+          <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Mutual Fund FAQ Assistant</span>
+        </div>
+
+        <!-- COMPONENT: chip-with-icon -->
+        <span data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-xs rounded-full bg-surface-subtle border border-outline-subtle px-md py-xs text-on-surface-muted">
+          <span class="material-symbols-outlined text-[14px] text-primary-link" aria-hidden="true">info</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Facts-only. No investment advice.</span>
+        </span>
+      </div>
+    </header>
+
+    <!-- Main Content Column (~760px centered) -->
+    <main class="flex-1 w-full max-w-3xl mx-auto px-lg sm:px-2xl py-3xl pb-4xl flex flex-col gap-2xl">
+
+      <!-- 2. Welcome Section -->
+      <section class="flex flex-col gap-md">
+        <!-- COMPONENT: typography-display -->
+        <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface text-balance">Ask factual questions about HDFC mutual funds</h1>
+        <!-- COMPONENT: typography-body -->
+        <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-muted text-pretty max-w-prose">Get short, source-backed answers about expense ratio, exit load, minimum SIP, riskometer and benchmark. Every answer cites one official source.</p>
+      </section>
+
+      <!-- 3. Schemes Covered Row -->
+      <section class="flex flex-col gap-sm" aria-labelledby="schemes-heading">
+        <!-- COMPONENT: typography-label -->
+        <h2 id="schemes-heading" data-component-id="typography-label" data-component-type="typography" data-component-variant="label" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Schemes covered</h2>
+        <div class="flex flex-wrap items-center gap-sm">
+          <!-- COMPONENT: chip-informational -->
+          <span data-component-id="chip-informational" data-component-type="chip" data-component-variant="informational" class="inline-flex items-center rounded-full bg-surface border border-outline-subtle px-md py-xs text-on-surface-muted">
+            <span class="font-label text-label-md" data-design-text-token="label-md">HDFC Mid Cap Fund</span>
+          </span>
+          <span data-component-id="chip-informational" data-component-type="chip" data-component-variant="informational" class="inline-flex items-center rounded-full bg-surface border border-outline-subtle px-md py-xs text-on-surface-muted">
+            <span class="font-label text-label-md" data-design-text-token="label-md">HDFC Small Cap Fund</span>
+          </span>
+          <span data-component-id="chip-informational" data-component-type="chip" data-component-variant="informational" class="inline-flex items-center rounded-full bg-surface border border-outline-subtle px-md py-xs text-on-surface-muted">
+            <span class="font-label text-label-md" data-design-text-token="label-md">HDFC Large Cap Fund</span>
+          </span>
+          <span data-component-id="chip-informational" data-component-type="chip" data-component-variant="informational" class="inline-flex items-center rounded-full bg-surface border border-outline-subtle px-md py-xs text-on-surface-muted">
+            <span class="font-label text-label-md" data-design-text-token="label-md">HDFC Silver ETF FoF</span>
+          </span>
+          <span data-component-id="chip-informational" data-component-type="chip" data-component-variant="informational" class="inline-flex items-center rounded-full bg-surface border border-outline-subtle px-md py-xs text-on-surface-muted">
+            <span class="font-label text-label-md" data-design-text-token="label-md">HDFC Multi Cap Fund</span>
+          </span>
+        </div>
+      </section>
+
+      <!-- 4. Question Input -->
+      <section aria-label="Ask a question">
+        <form id="faq-form" class="flex flex-col gap-sm">
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-sm">
+            <!-- COMPONENT: input-field-text -->
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex-1 flex flex-col">
+              <span class="sr-only font-label text-label-md text-on-surface" data-design-text-token="label-md">Question</span>
+              <input id="question-input" type="text" autocomplete="off" placeholder="e.g. What is the expense ratio of HDFC Mid Cap Fund Direct Growth?" aria-describedby="question-helper-text" class="w-full rounded-md border border-outline-subtle bg-surface px-lg py-md font-body text-body-lg text-on-surface placeholder:text-on-surface-subtle focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none transition-colors duration-state-change ease-state-change shadow-sm">
+            </label>
+            <!-- COMPONENT: button-primary -->
+            <button id="ask-button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="inline-flex items-center justify-center rounded-md bg-primary hover:bg-primary-hover text-on-primary px-2xl py-md transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed shrink-0">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Ask</span>
+            </button>
+          </div>
+          <p id="question-helper-text" class="font-body text-body-sm text-on-surface-subtle" data-design-text-token="body-sm">
+            Please don&#39;t enter PAN, Aadhaar, account numbers, OTPs, email or phone.
+          </p>
+          <div id="pii-inline-alert" role="alert" hidden class="rounded-md bg-status-pii-bg border border-status-pii-border text-status-pii-text px-lg py-md flex items-center gap-sm">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">shield</span>
+            <p class="font-body text-body-sm text-pretty" data-design-text-token="body-sm">
+              For your privacy, please remove personal details such as PAN, Aadhaar, account numbers, OTPs, email or phone.
+            </p>
+          </div>
+        </form>
+      </section>
+
+      <!-- 5. Try an example -->
+      <section class="flex flex-col gap-md" aria-labelledby="examples-heading">
+        <h2 id="examples-heading" class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Try an example</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 items-stretch gap-md">
+          <!-- Example 1 -->
+          <!-- COMPONENT: card-interactive-2 -->
+          <button type="button" data-example-question="What is the expense ratio of HDFC Mid Cap Fund Direct Growth?" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="example-card h-full text-left rounded-md bg-surface border border-outline-subtle hover:border-primary hover:bg-primary-tint/30 p-lg cursor-pointer transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary flex flex-col justify-between gap-sm">
+            <p class="font-body text-body-sm text-on-surface text-pretty" data-design-text-token="body-sm">What is the expense ratio of HDFC Mid Cap Fund Direct Growth?</p>
+            <span class="inline-flex items-center gap-xs font-label text-label-sm text-primary-link" data-design-text-token="label-sm">
+              <span>Use question</span>
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">arrow_forward</span>
+            </span>
+          </button>
+
+          <!-- Example 2 -->
+          <button type="button" data-example-question="What is the exit load of HDFC Large Cap Fund Direct Growth?" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="example-card h-full text-left rounded-md bg-surface border border-outline-subtle hover:border-primary hover:bg-primary-tint/30 p-lg cursor-pointer transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary flex flex-col justify-between gap-sm">
+            <p class="font-body text-body-sm text-on-surface text-pretty" data-design-text-token="body-sm">What is the exit load of HDFC Large Cap Fund Direct Growth?</p>
+            <span class="inline-flex items-center gap-xs font-label text-label-sm text-primary-link" data-design-text-token="label-sm">
+              <span>Use question</span>
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">arrow_forward</span>
+            </span>
+          </button>
+
+          <!-- Example 3 -->
+          <button type="button" data-example-question="What is the minimum SIP amount for HDFC Small Cap Fund Direct Growth?" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="example-card h-full text-left rounded-md bg-surface border border-outline-subtle hover:border-primary hover:bg-primary-tint/30 p-lg cursor-pointer transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary flex flex-col justify-between gap-sm">
+            <p class="font-body text-body-sm text-on-surface text-pretty" data-design-text-token="body-sm">What is the minimum SIP amount for HDFC Small Cap Fund Direct Growth?</p>
+            <span class="inline-flex items-center gap-xs font-label text-label-sm text-primary-link" data-design-text-token="label-sm">
+              <span>Use question</span>
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">arrow_forward</span>
+            </span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 6. Answer Card -->
+      <section aria-live="polite" aria-label="Answer">
+        <!-- COMPONENT: card-elevated -->
+        <article id="answer-card" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full rounded-lg bg-surface border border-outline-subtle shadow-sm p-xl sm:p-2xl flex flex-col gap-lg">
+          <!-- Top status badge + Copy button -->
+          <header class="flex items-center justify-between gap-md">
+            <span id="answer-status-badge" class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-status-factual-bg text-status-factual-text border border-status-factual-border">
+              <span id="answer-status-icon" class="material-symbols-outlined text-[15px]" aria-hidden="true">check_circle</span>
+              <span id="answer-status-label" class="font-label text-label-sm" data-design-text-token="label-sm">Factual answer</span>
+            </span>
+
+            <!-- COMPONENT: button-icon -->
+            <button id="copy-answer-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Copy answer" title="Copy answer" class="inline-flex items-center justify-center rounded-sm border border-outline-subtle bg-surface hover:bg-surface-subtle text-on-surface-muted hover:text-on-surface p-sm transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+              <span id="copy-answer-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">content_copy</span>
+            </button>
+          </header>
+
+          <!-- User question + Answer text (max 3 sentences) -->
+          <div class="flex flex-col gap-sm">
+            <p id="answer-question" class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">What is the expense ratio of HDFC Mid Cap Fund Direct Growth?</p>
+            <p id="answer-text" class="font-body text-body-lg text-on-surface text-pretty" data-design-text-token="body-lg">The Total Expense Ratio (TER) for HDFC Mid Cap Fund – Direct Plan (Growth) is 0.76% per annum. Expense ratios are deducted daily from the scheme&#39;s net asset value as per SEBI regulations.</p>
+          </div>
+
+          <!-- Source row (exactly ONE clickable link) + Clock footer -->
+          <footer class="pt-md border-t border-outline-subtle flex flex-col gap-sm">
+            <div id="answer-source-row" class="flex flex-wrap items-center gap-sm">
+              <span class="material-symbols-outlined text-[16px] text-on-surface-muted shrink-0" aria-hidden="true">link</span>
+              <span class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Source:</span>
+              <a id="answer-source-link" href="https://www.hdfcfund.com/explore/mutual-funds/hdfc-mid-cap-fund/direct" target="_blank" rel="noopener noreferrer" class="font-label text-label-md text-primary-link hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm" data-design-text-token="label-md">hdfcfund.com · HDFC Mid Cap Fund</a>
+            </div>
+
+            <div class="flex items-center gap-sm text-on-surface-subtle">
+              <span class="material-symbols-outlined text-[15px] shrink-0" aria-hidden="true">schedule</span>
+              <span class="font-label text-label-sm tabular-nums" data-design-text-token="label-sm">Last updated from sources: 27 Dec 2026</span>
+            </div>
+          </footer>
+        </article>
+      </section>
+
+    </main>
+
+    <!-- 7. Persistent Disclaimer Footer (sticky on mobile, always visible) -->
+    <footer class="sticky bottom-0 sm:static bg-surface border-t border-outline-subtle z-10">
+      <div class="max-w-3xl mx-auto px-lg sm:px-2xl py-md flex flex-col sm:flex-row sm:items-center sm:justify-between gap-xs">
+        <p class="font-label text-label-md text-on-surface" data-design-text-token="label-md">
+          Facts-only. No investment advice.
+        </p>
+        <p class="font-body text-body-sm text-on-surface-subtle" data-design-text-token="body-sm">
+          Answers come from a fixed snapshot of official scheme pages and may not reflect the latest changes.
+        </p>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const form = document.getElementById('faq-form');
+      const input = document.getElementById('question-input');
+      const exampleCards = document.querySelectorAll('.example-card');
+      const statusBadge = document.getElementById('answer-status-badge');
+      const statusIcon = document.getElementById('answer-status-icon');
+      const statusLabel = document.getElementById('answer-status-label');
+      const answerQuestion = document.getElementById('answer-question');
+      const answerText = document.getElementById('answer-text');
+      const sourceRow = document.getElementById('answer-source-row');
+      const sourceLink = document.getElementById('answer-source-link');
+      const askBtn = document.getElementById('ask-button');
+      const piiAlert = document.getElementById('pii-inline-alert');
+      const copyBtn = document.getElementById('copy-answer-btn');
+      const copyIcon = document.getElementById('copy-answer-icon');
+
+      function containsPii(rawQuery) {
+        const q = rawQuery.trim();
+        const lower = q.toLowerCase();
+        const hasPan = /[A-Za-z]{5}[0-9]{4}[A-Za-z]/.test(q);
+        const hasAadhaarOrAccount = /\b\d{9,16}\b/.test(q);
+        const hasEmail = /\S+@\S+\.\S+/.test(q);
+        const hasPiiKeyword = /\b(pan|aadhaar|aadhar|otp|account number|folio|mobile|phone)\b/i.test(lower);
+        return hasPan || hasAadhaarOrAccount || hasEmail || hasPiiKeyword;
+      }
+
+      function syncPiiGuard() {
+        const flagged = containsPii(input.value);
+        if (piiAlert) piiAlert.hidden = !flagged;
+        if (askBtn) askBtn.disabled = flagged;
+      }
+
+      const STATUS_STYLES = {
+        factual: {
+          label: 'Factual answer',
+          icon: 'check_circle',
+          classes: 'inline-flex items-center gap-xs px-md py-xs rounded-full bg-status-factual-bg text-status-factual-text border border-status-factual-border'
+        },
+        refusal: {
+          label: 'Advice not provided',
+          icon: 'info',
+          classes: 'inline-flex items-center gap-xs px-md py-xs rounded-full bg-status-refusal-bg text-status-refusal-text border border-status-refusal-border'
+        },
+        performance: {
+          label: 'Performance info',
+          icon: 'info',
+          classes: 'inline-flex items-center gap-xs px-md py-xs rounded-full bg-status-performance-bg text-status-performance-text border border-status-performance-border'
+        },
+        unavailable: {
+          label: 'Fact not available',
+          icon: 'help',
+          classes: 'inline-flex items-center gap-xs px-md py-xs rounded-full bg-status-unavailable-bg text-status-unavailable-text border border-status-unavailable-border'
+        },
+        pii: {
+          label: 'Personal data warning',
+          icon: 'shield',
+          classes: 'inline-flex items-center gap-xs px-md py-xs rounded-full bg-status-pii-bg text-status-pii-text border border-status-pii-border'
+        }
+      };
+
+      const SCHEMES = [
+        {
+          keys: ['mid cap', 'midcap', 'mid-cap'],
+          name: 'HDFC Mid Cap Fund',
+          domainLabel: 'hdfcfund.com · HDFC Mid Cap Fund',
+          url: 'https://www.hdfcfund.com/explore/mutual-funds/hdfc-mid-cap-fund/direct',
+          facts: {
+            expense: 'The Total Expense Ratio (TER) for HDFC Mid Cap Fund – Direct Plan (Growth) is 0.76% per annum. Expense ratios are deducted daily from the scheme\'s net asset value as per SEBI regulations.',
+            exit: 'HDFC Mid Cap Fund charges an exit load of 1% if units are redeemed or switched out within 1 year from the date of allotment. No exit load applies after 1 year.',
+            sip: 'The minimum SIP amount for HDFC Mid Cap Fund – Direct Plan (Growth) is ₹100 per installment, with a minimum of 6 installments. You can choose monthly or quarterly frequencies.',
+            riskometer: 'HDFC Mid Cap Fund carries a "Very High" riskometer rating as per SEBI\'s Product Labelling guidelines. It is suitable for investors seeking long-term capital appreciation through mid-cap equities.',
+            benchmark: 'The primary benchmark for HDFC Mid Cap Fund is the NIFTY Midcap 150 (Total Returns Index).'
+          }
+        },
+        {
+          keys: ['small cap', 'smallcap', 'small-cap'],
+          name: 'HDFC Small Cap Fund',
+          domainLabel: 'hdfcfund.com · HDFC Small Cap Fund',
+          url: 'https://www.hdfcfund.com/explore/mutual-funds/hdfc-small-cap-fund/direct',
+          facts: {
+            expense: 'The Total Expense Ratio (TER) for HDFC Small Cap Fund – Direct Plan (Growth) is 0.71% per annum. This covers fund management and administrative costs.',
+            exit: 'HDFC Small Cap Fund applies an exit load of 1% if units are redeemed or switched out within 1 year of allotment. Redemptions after 1 year carry nil exit load.',
+            sip: 'The minimum SIP amount for HDFC Small Cap Fund – Direct Plan (Growth) is ₹100 per installment. Additional purchases also start at ₹100.',
+            riskometer: 'HDFC Small Cap Fund is classified under the "Very High" riskometer category. It invests predominantly in small-cap companies.',
+            benchmark: 'The benchmark index for HDFC Small Cap Fund is the BSE 250 SmallCap (Total Returns Index).'
+          }
+        },
+        {
+          keys: ['large cap', 'largecap', 'large-cap', 'top 100'],
+          name: 'HDFC Large Cap Fund',
+          domainLabel: 'hdfcfund.com · HDFC Large Cap Fund',
+          url: 'https://www.hdfcfund.com/explore/mutual-funds/hdfc-large-cap-fund/direct',
+          facts: {
+            expense: 'The Total Expense Ratio (TER) for HDFC Large Cap Fund – Direct Plan (Growth) is 0.98% per annum.',
+            exit: 'HDFC Large Cap Fund levies an exit load of 1% if units are redeemed or switched out within 1 year from the date of allotment. No exit load is charged for redemptions after 1 year.',
+            sip: 'The minimum SIP amount for HDFC Large Cap Fund – Direct Plan (Growth) is ₹100 per installment.',
+            riskometer: 'HDFC Large Cap Fund carries a "Very High" riskometer rating. It primarily invests in large-cap companies.',
+            benchmark: 'The benchmark for HDFC Large Cap Fund is the NIFTY 100 (Total Returns Index).'
+          }
+        },
+        {
+          keys: ['silver', 'etf', 'fof'],
+          name: 'HDFC Silver ETF FoF',
+          domainLabel: 'hdfcfund.com · HDFC Silver ETF FoF',
+          url: 'https://www.hdfcfund.com/explore/mutual-funds/hdfc-silver-etf-fof/direct',
+          facts: {
+            expense: 'The Total Expense Ratio (TER) for HDFC Silver ETF FoF – Direct Plan (Growth) is 0.28% per annum, excluding the underlying ETF\'s expense ratio.',
+            exit: 'HDFC Silver ETF FoF charges an exit load of 1% if redeemed or switched out on or before 15 days from the date of allotment. Nil exit load applies after 15 days.',
+            sip: 'The minimum SIP amount for HDFC Silver ETF FoF – Direct Plan (Growth) is ₹100 per installment.',
+            riskometer: 'HDFC Silver ETF FoF carries a "Very High" riskometer rating because it tracks domestic silver prices through units of HDFC Silver ETF.',
+            benchmark: 'HDFC Silver ETF FoF is benchmarked against the Domestic Price of Physical Silver.'
+          }
+        },
+        {
+          keys: ['multi cap', 'multicap', 'multi-cap'],
+          name: 'HDFC Multi Cap Fund',
+          domainLabel: 'hdfcfund.com · HDFC Multi Cap Fund',
+          url: 'https://www.hdfcfund.com/explore/mutual-funds/hdfc-multi-cap-fund/direct',
+          facts: {
+            expense: 'The Total Expense Ratio (TER) for HDFC Multi Cap Fund – Direct Plan (Growth) is 0.78% per annum.',
+            exit: 'HDFC Multi Cap Fund applies an exit load of 1% if units are redeemed or switched out within 1 year from allotment. Nil exit load applies after 1 year.',
+            sip: 'The minimum SIP amount for HDFC Multi Cap Fund – Direct Plan (Growth) is ₹100 per installment.',
+            riskometer: 'HDFC Multi Cap Fund carries a "Very High" riskometer rating, reflecting its diversified equity allocation across large, mid, and small-cap stocks.',
+            benchmark: 'The benchmark for HDFC Multi Cap Fund is the NIFTY500 MultiCap 50:25:25 (Total Returns Index).'
+          }
+        }
+      ];
+
+      function detectResponse(rawQuery) {
+        const q = rawQuery.trim();
+        const lower = q.toLowerCase();
+
+        // 1. Check for PII (PAN, Aadhaar, Phone, Email, OTP, Account number)
+        const hasPan = /[A-Za-z]{5}[0-9]{4}[A-Za-z]/.test(q);
+        const hasAadhaarOrAccount = /\b\d{9,16}\b/.test(q);
+        const hasEmail = /\S+@\S+\.\S+/.test(q);
+        const hasPiiKeyword = /\b(pan|aadhaar|aadhar|otp|account number|folio|mobile|phone)\b/i.test(lower);
+        if (hasPan || hasAadhaarOrAccount || hasEmail || hasPiiKeyword) {
+          return {
+            status: 'pii',
+            text: 'Your question appears to include or request personal or sensitive details. Please remove PAN, Aadhaar, account numbers, OTPs, email, or phone numbers before asking.',
+            sourceLabel: 'hdfcfund.com · Privacy & Data Guidelines',
+            sourceUrl: 'https://www.hdfcfund.com/privacy-policy'
+          };
+        }
+
+        // 2. Check for investment advice / recommendations
+        if (/\b(should i|recommend|suggest|best fund|which is better|worth buying|good investment|invest now|buy or sell)\b/i.test(lower)) {
+          return {
+            status: 'refusal',
+            text: 'I can only share factual information about these schemes and can\'t give investment advice or recommendations.',
+            sourceLabel: 'Learn more about investing basics',
+            sourceUrl: 'https://www.hdfcfund.com/investor-education'
+          };
+        }
+
+        // 3. Check for performance / returns / NAV queries
+        if (/\b(return|returns|cagr|performance|nav|past growth|how much did it grow|1 year|3 year|5 year)\b/i.test(lower)) {
+          const schemeForPerf = SCHEMES.find(s => s.keys.some(k => lower.includes(k)));
+          return {
+            status: 'performance',
+            text: 'I can\'t calculate or compare returns. Please refer to the scheme page for performance details.',
+            sourceLabel: schemeForPerf ? schemeForPerf.domainLabel : 'hdfcfund.com · Scheme Performance & NAV',
+            sourceUrl: schemeForPerf ? schemeForPerf.url : 'https://www.hdfcfund.com/explore/mutual-funds'
+          };
+        }
+
+        // 4. Match covered scheme
+        const matchedScheme = SCHEMES.find(s => s.keys.some(k => lower.includes(k)));
+        if (!matchedScheme) {
+          return {
+            status: 'unavailable',
+            text: 'I couldn\'t find that fact in the sources for the listed schemes.',
+            sourceLabel: null,
+            sourceUrl: null
+          };
+        }
+
+        // 5. Match factual attribute
+        if (lower.includes('expense') || lower.includes('ter')) {
+          return { status: 'factual', text: matchedScheme.facts.expense, sourceLabel: matchedScheme.domainLabel, sourceUrl: matchedScheme.url };
+        }
+        if (lower.includes('exit load') || lower.includes('exit')) {
+          return { status: 'factual', text: matchedScheme.facts.exit, sourceLabel: matchedScheme.domainLabel, sourceUrl: matchedScheme.url };
+        }
+        if (lower.includes('sip') || lower.includes('minimum')) {
+          return { status: 'factual', text: matchedScheme.facts.sip, sourceLabel: matchedScheme.domainLabel, sourceUrl: matchedScheme.url };
+        }
+        if (lower.includes('risk') || lower.includes('riskometer')) {
+          return { status: 'factual', text: matchedScheme.facts.riskometer, sourceLabel: matchedScheme.domainLabel, sourceUrl: matchedScheme.url };
+        }
+        if (lower.includes('benchmark') || lower.includes('index')) {
+          return { status: 'factual', text: matchedScheme.facts.benchmark, sourceLabel: matchedScheme.domainLabel, sourceUrl: matchedScheme.url };
+        }
+
+        return {
+          status: 'unavailable',
+          text: 'I couldn\'t find that fact in the sources for the listed schemes.',
+          sourceLabel: null,
+          sourceUrl: null
+        };
+      }
+
+      function renderAnswer(queryText) {
+        if (!queryText.trim() || containsPii(queryText)) return;
+        const result = detectResponse(queryText);
+        const style = STATUS_STYLES[result.status];
+
+        statusBadge.className = style.classes;
+        statusIcon.textContent = style.icon;
+        statusLabel.textContent = style.label;
+        answerQuestion.textContent = queryText.trim();
+        answerText.textContent = result.text;
+        if (result.sourceUrl && result.sourceLabel) {
+          sourceLink.textContent = result.sourceLabel;
+          sourceLink.href = result.sourceUrl;
+          sourceRow.hidden = false;
+        } else {
+          sourceRow.hidden = true;
+        }
+      }
+
+      input.addEventListener('input', syncPiiGuard);
+
+      exampleCards.forEach(function (card) {
+        card.addEventListener('click', function () {
+          const q = card.getAttribute('data-example-question');
+          if (q) {
+            input.value = q;
+            syncPiiGuard();
+            input.focus();
+          }
+        });
+      });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        renderAnswer(input.value);
+      });
+
+      copyBtn.addEventListener('click', function () {
+        const textToCopy = answerText.textContent + '\nSource: ' + sourceLink.href;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(textToCopy).catch(function () {});
+        }
+        copyIcon.textContent = 'check';
+        setTimeout(function () {
+          copyIcon.textContent = 'content_copy';
+        }, 1500);
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,19 @@
+.env
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+# Hugging Face model cache written by the Render build (HF_HOME).
+.cache/
+*.egg-info/
+dist/
+build/
+
+# Raw HTML stays local; the daily refresh uploads it as a workflow artifact instead.
+# data/processed/, data/index/, and data/manifest.json are tracked so the refresh can publish them.
+data/raw/*
+!data/raw/.gitkeep
+data/groq_usage.json

@@ -1,0 +1,80 @@
+name: Daily corpus refresh
+
+on:
+  schedule:
+    # 05:00 UTC is 10:30 IST. GitHub runs schedules in UTC, on the default branch only.
+    - cron: "0 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-ingest
+  cancel-in-progress: false
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PYTHONUNBUFFERED: "1"
+      HF_HUB_DISABLE_TELEMETRY: "1"
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Cache embedding model
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: hf-BAAI-bge-small-en-v1.5
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          # CPU-only torch; the default Linux wheel pulls several GB of CUDA packages.
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements.txt
+
+      - name: Save previous corpus for comparison
+        run: |
+          mkdir -p "$RUNNER_TEMP/previous"
+          if [ -d data/processed ]; then cp -r data/processed "$RUNNER_TEMP/previous/"; fi
+          if [ -f data/manifest.json ]; then cp data/manifest.json "$RUNNER_TEMP/previous/"; fi
+
+      - name: Run full ingestion
+        run: python -m src.ingest.run_all --clean-index
+
+      - name: Refresh gate
+        if: ${{ !cancelled() }}
+        run: python -m src.ingest.verify --previous "$RUNNER_TEMP/previous"
+
+      - name: Upload raw snapshots
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: raw-snapshots-${{ github.run_id }}
+          path: data/raw/
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Commit refreshed corpus
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898341+github-actions[bot]@users.noreply.github.com"
+          git add -A -- data/processed data/index data/manifest.json eval/fact-coverage.md
+          if git diff --cached --quiet; then
+            echo "Corpus unchanged; nothing to commit."
+            exit 0
+          fi
+          git commit -m "chore(data): refresh Groww snapshot $(date -u +%F)"
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"
