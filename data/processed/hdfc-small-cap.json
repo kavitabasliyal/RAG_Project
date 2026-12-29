@@ -2,7 +2,7 @@
   "doc_id": "hdfc-small-cap",
   "scheme_name": "HDFC Small Cap Fund Direct Growth",
   "source_url": "https://groww.in/mutual-funds/hdfc-small-cap-fund-direct-growth",
-  "fetched_at": "2026-12-28",
+  "fetched_at": "2026-12-29",
   "facts": {
     "scheme_name": "HDFC Small Cap Fund Direct Growth",
     "fund_house": "HDFC Mutual Fund",
@@ -27,8 +27,8 @@
     "tax_implication": "If you redeem within one year, returns are taxed at 20%. If you redeem after one year, returns exceeding Rs 1.25 lakh in a financial year are taxed at 12.5%.",
     "registrar": "CAMS",
     "aum": "40825.89",
-    "nav": "155.076",
-    "nav_date": "24-Dec-2026",
+    "nav": "154.938",
+    "nav_date": "28-Dec-2026",
     "statement_process": "not stated on this page",
     "capital_gains_process": "not stated on this page",
     "performance_reference": "Performance details for HDFC Small Cap Fund Direct Growth should be read from the scheme page. This snapshot stores the matching source URL and does not calculate returns.",
@@ -88,7 +88,7 @@
     {
       "section": "snapshot",
       "title": "Snapshot values",
-      "text": "Scheme: HDFC Small Cap Fund Direct Growth\nLaunch date: 01-Jan-2013\nFund size (AUM, Cr): 40825.89\nNAV: 155.076\nNAV date: 24-Dec-2026"
+      "text": "Scheme: HDFC Small Cap Fund Direct Growth\nLaunch date: 01-Jan-2013\nFund size (AUM, Cr): 40825.89\nNAV: 154.938\nNAV date: 28-Dec-2026"
     },
     {
       "section": "process",
@@ -111,5 +111,5 @@
     "statement_process": "absent",
     "capital_gains_process": "absent"
   },
-  "content": "Scheme: HDFC Small Cap Fund Direct Growth\nFund house: HDFC Mutual Fund\nCategory: Equity\nSub-category: Small Cap\nPlan: Direct\nOption: Growth\nISIN: INF179KA1RW5\nScheme code: 130503\nExpense ratio: 0.78%\nExpense ratio note: A fee payable to a mutual fund house for managing your mutual fund investments. It is the total percentage of a company's fund assets used for administrative, management, advertising, and other expenses.\nExit load: Exit load of 1% if redeemed within 1 year\nMinimum SIP: ₹100\nMinimum lumpsum investment: ₹100\nMinimum additional investment: ₹100\nMinimum withdrawal: ₹100\nLock-in: not stated on this page\nRiskometer: Very High\nBenchmark: BSE 250 SmallCap Total Return Index\nInvestment objective: The scheme seeks to provide long-term capital appreciation /income by investing predominantly in Small-Cap companies.\nLaunch date: 01-Jan-2013\nFund size (AUM, Cr): 40825.89\nNAV: 155.076\nNAV date: 24-Dec-2026\nStamp duty: 0.005% (from July 1st, 2020)\nTax implication: If you redeem within one year, returns are taxed at 20%. If you redeem after one year, returns exceeding Rs 1.25 lakh in a financial year are taxed at 12.5%.\nRegistrar: CAMS\nStatement download process: not stated on this page\nCapital gains report process: not stated on this page\nPerformance reference: Performance details for HDFC Small Cap Fund Direct Growth should be read from the scheme page. This snapshot stores the matching source URL and does not calculate returns."
+  "content": "Scheme: HDFC Small Cap Fund Direct Growth\nFund house: HDFC Mutual Fund\nCategory: Equity\nSub-category: Small Cap\nPlan: Direct\nOption: Growth\nISIN: INF179KA1RW5\nScheme code: 130503\nExpense ratio: 0.78%\nExpense ratio note: A fee payable to a mutual fund house for managing your mutual fund investments. It is the total percentage of a company's fund assets used for administrative, management, advertising, and other expenses.\nExit load: Exit load of 1% if redeemed within 1 year\nMinimum SIP: ₹100\nMinimum lumpsum investment: ₹100\nMinimum additional investment: ₹100\nMinimum withdrawal: ₹100\nLock-in: not stated on this page\nRiskometer: Very High\nBenchmark: BSE 250 SmallCap Total Return Index\nInvestment objective: The scheme seeks to provide long-term capital appreciation /income by investing predominantly in Small-Cap companies.\nLaunch date: 01-Jan-2013\nFund size (AUM, Cr): 40825.89\nNAV: 154.938\nNAV date: 28-Dec-2026\nStamp duty: 0.005% (from July 1st, 2020)\nTax implication: If you redeem within one year, returns are taxed at 20%. If you redeem after one year, returns exceeding Rs 1.25 lakh in a financial year are taxed at 12.5%.\nRegistrar: CAMS\nStatement download process: not stated on this page\nCapital gains report process: not stated on this page\nPerformance reference: Performance details for HDFC Small Cap Fund Direct Growth should be read from the scheme page. This snapshot stores the matching source URL and does not calculate returns."
 }
