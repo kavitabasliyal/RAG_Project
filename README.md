@@ -172,17 +172,18 @@ Do not pass `--clean-index` while the API is running; it deletes the index folde
 
 The gate fails, and nothing is published, when any page fails to fetch, the corpus is not 5 documents and 65 chunks, a URL falls outside the allow-list, the index does not match `chunks.json`, a required fact that was present disappears (usually a Groww layout change), the retrieval smoke questions miss their expected chunks, or the snapshot is not dated today. Changed values such as a new expense ratio or NAV pass, and are listed in the run summary. The workflow uses no secrets and never calls Groq. Raw HTML is kept as a 7-day workflow artifact, not committed.
 
-After a refresh lands, `git pull` and restart the API to serve the new snapshot. On Render the refresh commit redeploys the service automatically.
+After a refresh lands, `git pull` and restart the API to serve the new snapshot. On Railway the refresh commit redeploys the service automatically.
 
-## Deploy on Render
+## Deploy on Railway
 
-`render.yaml` defines one web service that serves the API and the UI from the committed corpus. The service never fetches pages or rebuilds the index; the daily refresh commit to `main` triggers a redeploy instead.
+The `Dockerfile` builds one service that serves the API and the UI from the committed corpus. The service never fetches pages or rebuilds the index; the daily refresh commit to `main` triggers a redeploy instead.
 
-1. Push the repo to GitHub with `main` as the default branch.
-2. In Render, choose **New → Blueprint**, connect the repo, and enter `GROQ_API_KEY` when prompted. Leave it empty and set `USE_GROQ=false` to serve extractive answers only.
-3. When the deploy is live, check `https://<service>.onrender.com/api/health` for `status: ok` and 65 chunks.
+1. In Railway, create a project from this GitHub repo on the `main` branch. Railway detects the `Dockerfile` automatically.
+2. Add `GROQ_API_KEY` as a sealed variable and set `USE_GROQ=true`, `EMBEDDING_MODEL=BAAI/bge-small-en-v1.5`, and `QUERY_LOGGING=false`. Leave out the key and set `USE_GROQ=false` to serve extractive answers only.
+3. Set the healthcheck path to `/api/health`, use one replica in Southeast Asia Metal (Singapore), and leave the custom start command empty.
+4. Generate a public domain and check `https://<service>.up.railway.app/api/health` for `status: ok` and 65 chunks.
 
-The service needs the Standard plan (2 GB). The API holds about 550 MB once the embedding model loads, which is too much for the 512 MB plans. The build installs CPU-only torch and caches the BGE model, and the service starts with `HF_HUB_OFFLINE=1`, so it never downloads the model at runtime. `POST /api/ingest` returns 403 on Render; do not set `FORWARDED_ALLOW_IPS="*"`, which would let a spoofed `X-Forwarded-For` header pass the loopback check. The Groq usage counter in `data/groq_usage.json` resets on each deploy. Full steps and checks are in `deployment-plan.md`.
+Use the Hobby plan. The API holds about 550 MB once the embedding model loads, which is too much for the 0.5 GB Free plan. The image installs CPU-only torch and includes the BGE model, and it runs with `HF_HUB_OFFLINE=1`, so it never downloads the model at runtime. `src/api/serve.py` loads the model before serving and listens on Railway's `PORT`. It ignores forwarded headers, so `POST /api/ingest` returns 403. Do not attach a volume. The Groq usage counter in `data/groq_usage.json` resets on each deploy. Full steps and checks are in `deployment-plan.md`.
 
 ## Later phases
 

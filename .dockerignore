@@ -1,0 +1,13 @@
+.git
+.github
+.venv
+venv
+.env
+.cache
+.pytest_cache
+**/__pycache__
+**/*.py[cod]
+data/raw
+data/groq_usage.json
+tests
+stitch_mutual_fund_faq_assistant
