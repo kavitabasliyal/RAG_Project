@@ -1,6 +1,7 @@
 """Phase 1 checks for BGE embedding setup and the local Chroma index."""
 
 import json
+import shutil
 from pathlib import Path
 
 import pytest
@@ -111,3 +112,32 @@ def test_build_index_stores_chunk_metadata_and_manifest(tmp_path):
     for source in written["sources"]:
         assert source["chunk_count"] == 13
         assert source["source_url"] in FROZEN_URLS
+
+
+def test_reading_index_leaves_its_files_unchanged(tmp_path):
+    index_dir = tmp_path / "index"
+    build_index(
+        catalog=load_sources(),
+        processed_dir=_copy_processed(tmp_path),
+        index_dir=index_dir,
+        manifest_file=tmp_path / "manifest.json",
+        notes_path=tmp_path / "fact-coverage.md",
+        embedding_model=DEFAULT_EMBEDDING_MODEL,
+        embed_fn=_fake_embed,
+    )
+    published = tmp_path / "published"
+    shutil.copytree(index_dir, published)
+
+    def snapshot():
+        return {
+            path.relative_to(published): path.read_bytes()
+            for path in published.rglob("*")
+            if path.is_file()
+        }
+
+    before = snapshot()
+    collection = get_collection(published, COLLECTION_NAME)
+    assert collection.count() == 65
+    collection.query(query_embeddings=[[1.0] + [0.0] * 7], n_results=1)
+    assert index_exists(published)
+    assert snapshot() == before

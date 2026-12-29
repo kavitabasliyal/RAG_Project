@@ -2,7 +2,11 @@
 
 from __future__ import annotations
 
+import atexit
 import json
+import shutil
+import tempfile
+import threading
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable
@@ -168,9 +172,46 @@ def write_manifest(
     return _write_json(path, payload)
 
 
+_client_lock = threading.RLock()
+_writable_indexes: set[Path] = set()
+_read_copies: dict[Path, tuple[tuple, Path]] = {}
+_copy_root: Path | None = None
+
+
 def get_chroma_client(index_dir: Path = INDEX_DIR):
     index_dir.mkdir(parents=True, exist_ok=True)
+    with _client_lock:
+        _writable_indexes.add(index_dir.resolve())
     return chromadb.PersistentClient(path=str(index_dir))
+
+
+def _index_fingerprint(index_dir: Path) -> tuple:
+    return tuple(
+        (path.relative_to(index_dir).as_posix(), path.stat().st_size, path.stat().st_mtime_ns)
+        for path in sorted(index_dir.rglob("*"))
+        if path.is_file()
+    )
+
+
+def _read_client(index_dir: Path):
+    """Open a temporary copy of the index. Chroma rewrites files when it opens them, which
+    would dirty the tracked data/index and block the next git pull of a refresh."""
+    global _copy_root
+    source = index_dir.resolve()
+    with _client_lock:
+        if source in _writable_indexes or not source.is_dir():
+            return get_chroma_client(index_dir)
+        fingerprint = _index_fingerprint(source)
+        cached = _read_copies.get(source)
+        if cached is None or cached[0] != fingerprint:
+            if _copy_root is None:
+                _copy_root = Path(tempfile.mkdtemp(prefix="faq-index-"))
+                atexit.register(shutil.rmtree, _copy_root, ignore_errors=True)
+            copy = Path(tempfile.mkdtemp(dir=_copy_root)) / "index"
+            shutil.copytree(source, copy)
+            cached = (fingerprint, copy)
+            _read_copies[source] = cached
+        return chromadb.PersistentClient(path=str(cached[1]))
 
 
 def reset_collection(client, name: str = COLLECTION_NAME):
@@ -185,7 +226,7 @@ def reset_collection(client, name: str = COLLECTION_NAME):
 
 
 def get_collection(index_dir: Path = INDEX_DIR, name: str = COLLECTION_NAME):
-    client = get_chroma_client(index_dir)
+    client = _read_client(index_dir)
     return client.get_collection(name)
 
 
