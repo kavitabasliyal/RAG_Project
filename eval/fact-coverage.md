@@ -3,7 +3,7 @@
 Coverage is taken from the processed scheme records, not from raw HTML.
 Absent facts stay Gaps. The assistant must not invent them later.
 
-Current snapshots (`fetched_at` 2026-12-30):
+Current snapshots (`fetched_at` 2026-12-31):
 
 - Present on all five schemes: expense_ratio, exit_load, minimum_sip, riskometer, benchmark
 - Absent on all five schemes: lock_in, statement_process, capital_gains_process

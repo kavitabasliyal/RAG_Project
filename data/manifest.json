@@ -1,7 +1,7 @@
 {
   "amc": "HDFC Mutual Fund",
   "status": "success",
-  "built_at": "2026-12-30T05:41:35+00:00",
+  "built_at": "2026-12-31T05:41:27+00:00",
   "embedding_model": "BAAI/bge-small-en-v1.5",
   "embedding_dimension": 384,
   "embedding_normalized": true,
@@ -10,7 +10,7 @@
   "collection": "scheme_chunks",
   "index_path": "data/index",
   "chunk_count": 65,
-  "fetched_at": "2026-12-30",
+  "fetched_at": "2026-12-31",
   "urls": [
     "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
     "https://groww.in/mutual-funds/hdfc-small-cap-fund-direct-growth",
@@ -23,35 +23,35 @@
       "doc_id": "hdfc-mid-cap",
       "scheme_name": "HDFC Mid Cap Fund Direct Growth",
       "source_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
-      "fetched_at": "2026-12-30",
+      "fetched_at": "2026-12-31",
       "chunk_count": 13
     },
     {
       "doc_id": "hdfc-small-cap",
       "scheme_name": "HDFC Small Cap Fund Direct Growth",
       "source_url": "https://groww.in/mutual-funds/hdfc-small-cap-fund-direct-growth",
-      "fetched_at": "2026-12-30",
+      "fetched_at": "2026-12-31",
       "chunk_count": 13
     },
     {
       "doc_id": "hdfc-large-cap",
       "scheme_name": "HDFC Large Cap Fund Direct Growth",
       "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
-      "fetched_at": "2026-12-30",
+      "fetched_at": "2026-12-31",
       "chunk_count": 13
     },
     {
       "doc_id": "hdfc-silver-etf-fof",
       "scheme_name": "HDFC Silver ETF FoF Direct Growth",
       "source_url": "https://groww.in/mutual-funds/hdfc-silver-etf-fof-direct-growth",
-      "fetched_at": "2026-12-30",
+      "fetched_at": "2026-12-31",
       "chunk_count": 13
     },
     {
       "doc_id": "hdfc-multi-cap",
       "scheme_name": "HDFC Multi Cap Fund Direct Growth",
       "source_url": "https://groww.in/mutual-funds/hdfc-multi-cap-fund-direct-growth",
-      "fetched_at": "2026-12-30",
+      "fetched_at": "2026-12-31",
       "chunk_count": 13
     }
   ],
